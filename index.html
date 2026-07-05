@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chuli's Bakery — Cuban Bakery in Miramar, FL</title>
+<meta name="description" content="Chuli's Bakery in Miramar, FL. Fresh Cuban pastelitos, croquetas, croissants, Cuban coffee and more. Open daily — order online for pickup or delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf8f0;
+    --cream-dark:#f6ecdc;
+    --espresso:#3b2a20;
+    --espresso-light:#5c463a;
+    --guava:#d4574e;
+    --guava-dark:#b8433a;
+    --gold:#c99b4a;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(59,42,32,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--espresso);background:var(--cream);line-height:1.6}
+  h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* ── Top bar ── */
+  .topbar{background:var(--espresso);color:var(--cream);font-size:.85rem;text-align:center;padding:8px 16px}
+  .topbar a{color:var(--gold);font-weight:600;text-decoration:none}
+  .topbar a:hover{text-decoration:underline}
+
+  /* ── Nav ── */
+  nav{position:sticky;top:0;z-index:50;background:rgba(253,248,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--cream-dark)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1100px;margin:0 auto}
+  .brand{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--guava)}
+  .nav-links{display:flex;gap:28px;align-items:center;list-style:none}
+  .nav-links a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--espresso-light);transition:color .2s}
+  .nav-links a:hover{color:var(--guava)}
+  .nav-right{display:flex;gap:14px;align-items:center}
+  .btn{display:inline-block;background:var(--guava);color:#fff;padding:11px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:background .2s,transform .15s;box-shadow:0 4px 14px rgba(212,87,78,.35);white-space:nowrap}
+  .btn:hover{background:var(--guava-dark);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--espresso);box-shadow:none;border:2px solid var(--espresso)}
+  .btn.ghost:hover{background:var(--espresso);color:var(--cream)}
+
+  /* ── Language tabs ── */
+  .lang-tabs{display:flex;border:1.5px solid var(--cream-dark);border-radius:999px;overflow:hidden;background:var(--white);flex-shrink:0}
+  .lang-tab{border:none;background:transparent;padding:8px 14px;font-family:'Inter',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;cursor:pointer;color:var(--espresso-light);transition:background .2s,color .2s}
+  .lang-tab:hover{color:var(--guava)}
+  .lang-tab.active{background:var(--espresso);color:var(--cream)}
+
+  /* ── Hero ── */
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(201,155,74,.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(212,87,78,.14), transparent 55%),
+    var(--cream)}
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:84px 24px 96px;max-width:1100px;margin:0 auto}
+  .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--guava);margin-bottom:16px}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,3.9rem);margin-bottom:20px}
+  .hero h1 em{color:var(--guava);font-style:italic}
+  .hero p{font-size:1.1rem;color:var(--espresso-light);max-width:32rem;margin-bottom:32px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-badges{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap}
+  .badge b{display:block;font-family:'Playfair Display',serif;font-size:1.5rem}
+  .badge small{color:var(--espresso-light);font-size:.85rem}
+
+  .hero-art{position:relative}
+  .hero-card{background:var(--white);border-radius:20px;box-shadow:var(--shadow);padding:16px;transform:rotate(1.5deg)}
+  .hero-card .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-card .photo-grid figure{margin:0;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1/1}
+  .hero-card .photo-grid img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-card .photo-grid figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(59,42,32,.82));color:#fff;font-size:.72rem;font-weight:600;padding:18px 10px 8px;text-align:center}
+  .hero-stamp{position:absolute;top:-22px;right:-10px;background:var(--gold);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border-radius:999px;transform:rotate(6deg);box-shadow:var(--shadow)}
+
+  /* ── Sections ── */
+  section{padding:84px 0}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 54px}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:14px}
+  .section-head p{color:var(--espresso-light)}
+
+  /* ── About ── */
+  .about{background:var(--white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-grid h2{font-size:clamp(1.9rem,3.4vw,2.5rem);margin-bottom:18px}
+  .about-grid p{color:var(--espresso-light);margin-bottom:16px}
+  .about-points{list-style:none;margin-top:10px}
+  .about-points li{padding:10px 0 10px 34px;position:relative;font-weight:500}
+  .about-points li::before{content:"✔";position:absolute;left:0;color:var(--guava);font-weight:700}
+  .about-photo{background:linear-gradient(145deg,var(--cream-dark),var(--cream));border-radius:20px;box-shadow:var(--shadow);padding:26px;text-align:center}
+  .about-photo .about-img{width:100%;height:230px;object-fit:cover;border-radius:14px;margin-bottom:20px}
+  .about-photo blockquote{font-family:'Playfair Display',serif;font-size:1.25rem;font-style:italic;margin:14px 0 10px}
+  .about-photo cite{font-size:.85rem;color:var(--espresso-light);font-style:normal}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:1.1rem}
+
+  /* ── Menu ── */
+  .menu-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+  .menu-tab{border:none;background:var(--white);border:1.5px solid var(--cream-dark);color:var(--espresso-light);font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;padding:10px 20px;border-radius:999px;cursor:pointer;transition:all .2s}
+  .menu-tab:hover{border-color:var(--guava);color:var(--guava)}
+  .menu-tab.active{background:var(--espresso);border-color:var(--espresso);color:var(--cream)}
+  .menu-panel{display:none;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+  .menu-panel.active{display:grid}
+  .menu-item{background:var(--white);border-radius:var(--radius);padding:18px 20px;box-shadow:0 3px 12px rgba(59,42,32,.06);display:flex;gap:16px;align-items:flex-start;transition:transform .15s,box-shadow .2s}
+  .menu-item:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .menu-item .thumb{width:74px;height:74px;object-fit:cover;border-radius:12px;flex-shrink:0}
+  .menu-item h3{font-size:1.05rem;margin-bottom:4px}
+  .menu-item p{font-size:.88rem;color:var(--espresso-light)}
+  .tag{display:inline-block;background:rgba(212,87,78,.12);color:var(--guava-dark);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px;margin-top:8px}
+  .menu-note{text-align:center;margin-top:40px;color:var(--espresso-light);font-size:.95rem}
+
+  /* ── Favorites strip ── */
+  .faves{background:var(--espresso);color:var(--cream)}
+  .faves .section-head h2{color:var(--cream)}
+  .faves .section-head p{color:#cbb9ac}
+  .faves-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+  .fave{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);overflow:hidden;text-align:center;transition:background .2s,transform .15s}
+  .fave:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+  .fave img{width:100%;height:140px;object-fit:cover;display:block}
+  .fave .fave-body{padding:16px 18px 20px}
+  .fave h3{font-size:1.05rem;margin-bottom:6px;color:var(--gold)}
+  .fave p{font-size:.85rem;color:#cbb9ac}
+
+  /* ── Visit ── */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}
+  .visit-card{background:var(--white);border-radius:20px;box-shadow:var(--shadow);padding:36px}
+  .visit-card h3{font-size:1.3rem;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .hours-table{width:100%;border-collapse:collapse}
+  .hours-table td{padding:10px 0;border-bottom:1px dashed var(--cream-dark);font-size:.95rem}
+  .hours-table td:last-child{text-align:right;font-weight:600}
+  .hours-table tr:last-child td{border-bottom:none}
+  .visit-card p{color:var(--espresso-light);margin-bottom:14px}
+  .visit-card .addr{font-weight:600;color:var(--espresso);font-size:1.05rem}
+  .visit-links{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .visit-links a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;color:var(--guava-dark)}
+  .visit-links a:hover{text-decoration:underline}
+  .map-embed{margin-top:22px;border-radius:14px;overflow:hidden;border:1px solid var(--cream-dark)}
+  .map-embed iframe{display:block;width:100%;height:220px;border:0}
+
+  /* ── CTA band ── */
+  .cta-band{background:linear-gradient(120deg,var(--guava),var(--guava-dark));color:#fff;text-align:center;border-radius:24px;padding:64px 32px;margin:0 24px}
+  .cta-wrap{max-width:1100px;margin:0 auto}
+  .cta-band h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:14px}
+  .cta-band p{opacity:.92;max-width:34rem;margin:0 auto 30px}
+  .cta-band .btn{background:#fff;color:var(--guava-dark);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .cta-band .btn:hover{background:var(--cream)}
+
+  /* ── Footer ── */
+  footer{padding:56px 0 40px;text-align:center}
+  footer .brand{font-size:1.6rem}
+  footer p{color:var(--espresso-light);font-size:.9rem;margin-top:10px}
+  footer .foot-links{display:flex;gap:22px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+  footer .foot-links a{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--espresso-light)}
+  footer .foot-links a:hover{color:var(--guava)}
+  footer small{color:#a08e80;font-size:.78rem}
+
+  @media (max-width:820px){
+    .hero-inner{grid-template-columns:1fr;padding-top:56px;padding-bottom:64px}
+    .hero-art{max-width:420px}
+    .about-grid,.visit-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">☕ <span data-en="Fresh pastelitos every morning —" data-es="Pastelitos frescos cada mañana —">Fresh pastelitos every morning —</span> <a href="https://order.online/store/chuli's-bakery-(miramar-pkwy)-miramar-779563" target="_blank" rel="noopener" data-en="Order online for pickup or delivery →" data-es="Ordena en línea para recoger o entrega →">Order online for pickup or delivery →</a></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">Chuli's <span>Bakery</span></a>
+    <ul class="nav-links">
+      <li><a href="#about" data-en="About" data-es="Nosotros">About</a></li>
+      <li><a href="#menu" data-en="Menu" data-es="Menú">Menu</a></li>
+      <li><a href="#favorites" data-en="Favorites" data-es="Favoritos">Favorites</a></li>
+      <li><a href="#visit" data-en="Visit Us" data-es="Visítanos">Visit Us</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-tabs" role="tablist" aria-label="Language">
+        <button class="lang-tab active" data-lang="en">EN</button>
+        <button class="lang-tab" data-lang="es">ES</button>
+      </div>
+      <a class="btn" href="https://order.online/store/chuli's-bakery-(miramar-pkwy)-miramar-779563" target="_blank" rel="noopener" data-en="Order Online" data-es="Ordena en Línea">Order Online</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow" data-en="Cuban Bakery · Miramar, Florida" data-es="Panadería Cubana · Miramar, Florida">Cuban Bakery · Miramar, Florida</span>
+      <h1><span data-en="Baked with love," data-es="Horneado con amor,">Baked with love,</span> <em data-en="served with sabor." data-es="servido con sabor.">served with sabor.</em></h1>
+      <p data-en="From flaky guava pastelitos and golden croquetas to strong Cuban coffee and hearty breakfasts — Chuli's Bakery has been Miramar's neighborhood spot for fresh-baked comfort, every single morning." data-es="Desde pastelitos de guayaba hojaldrados y croquetas doradas hasta café cubano fuerte y desayunos abundantes — Chuli's Bakery es el rincón del barrio en Miramar para lo recién horneado, todas las mañanas.">From flaky guava pastelitos and golden croquetas to strong Cuban coffee and hearty breakfasts — Chuli's Bakery has been Miramar's neighborhood spot for fresh-baked comfort, every single morning.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="https://order.online/store/chuli's-bakery-(miramar-pkwy)-miramar-779563" target="_blank" rel="noopener" data-en="Order Pickup or Delivery" data-es="Ordena para Recoger o Entrega">Order Pickup or Delivery</a>
+        <a class="btn ghost" href="#menu" data-en="Explore the Menu" data-es="Explora el Menú">Explore the Menu</a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge"><b>4.7★</b><small data-en="Average rating" data-es="Calificación promedio">Average rating</small></div>
+        <div class="badge"><b>6 AM</b><small data-en="Fresh out of the oven" data-es="Recién salido del horno">Fresh out of the oven</small></div>
+        <div class="badge"><b data-en="7 days" data-es="7 días">7 days</b><small data-en="Open every week" data-es="Abierto toda la semana">Open every week</small></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-stamp">Hecho Fresco Diario</div>
+      <div class="hero-card">
+        <div class="photo-grid">
+          <figure><img src="images/guava-pastelitos.jpg" alt="Guava and cheese pastelito"><figcaption>Pastelitos</figcaption></figure>
+          <figure><img src="images/croquetas.jpg" alt="Plate of golden croquetas"><figcaption>Croquetas</figcaption></figure>
+          <figure><img src="images/cafecito.jpg" alt="Cuban espresso with thick crema"><figcaption>Café Cubano</figcaption></figure>
+          <figure><img src="images/bread-pastries.jpg" alt="Fresh baked bread in the bakery case"><figcaption data-en="Fresh Bread" data-es="Pan Fresco">Fresh Bread</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="eyebrow" data-en="Our Story" data-es="Nuestra Historia">Our Story</span>
+      <h2 data-en="A little corner of Cuba on Miramar Parkway" data-es="Un rinconcito de Cuba en Miramar Parkway">A little corner of Cuba on Miramar Parkway</h2>
+      <p data-en="Chuli's Bakery is a family-run panadería where everything is made the way abuela would insist: from scratch, with patience, and never skimping on the filling. Neighbors stop in for their morning colada, families pick up party trays for the weekend, and everyone leaves with something warm." data-es="Chuli's Bakery es una panadería familiar donde todo se hace como insistiría la abuela: desde cero, con paciencia y sin escatimar en el relleno. Los vecinos pasan por su colada mañanera, las familias recogen bandejas para el fin de semana y todos se van con algo calientico.">Chuli's Bakery is a family-run panadería where everything is made the way abuela would insist: from scratch, with patience, and never skimping on the filling. Neighbors stop in for their morning colada, families pick up party trays for the weekend, and everyone leaves with something warm.</p>
+      <ul class="about-points">
+        <li data-en="Traditional Cuban pastries baked fresh every morning" data-es="Pasteles cubanos tradicionales horneados frescos cada mañana">Traditional Cuban pastries baked fresh every morning</li>
+        <li data-en="Hot breakfast, pressed sandwiches &amp; lunch specials" data-es="Desayuno caliente, sándwiches planchados y especiales de almuerzo">Hot breakfast, pressed sandwiches &amp; lunch specials</li>
+        <li data-en="Party trays for celebrations of every size" data-es="Bandejas para celebraciones de todos los tamaños">Party trays for celebrations of every size</li>
+        <li data-en="Pickup, delivery &amp; in-store shopping" data-es="Recogida, entrega y compras en la tienda">Pickup, delivery &amp; in-store shopping</li>
+      </ul>
+    </div>
+    <div class="about-photo">
+      <img class="about-img" src="images/coffee.jpg" alt="Fresh milk being poured into hot coffee at the counter">
+      <div class="stars">★★★★★</div>
+      <blockquote data-en="&quot;The pastelitos are always fresh and flaky — this is my go-to spot for Cuban coffee and croquetas.&quot;" data-es="&quot;Los pastelitos siempre están frescos y hojaldrados — es mi lugar favorito para café cubano y croquetas.&quot;">"The pastelitos are always fresh and flaky — this is my go-to spot for Cuban coffee and croquetas."</blockquote>
+      <cite data-en="— A happy regular, one of 300+ five-star reviews" data-es="— Un cliente feliz, una de más de 300 reseñas de cinco estrellas">— A happy regular, one of 300+ five-star reviews</cite>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-en="The Menu" data-es="El Menú">The Menu</span>
+      <h2 data-en="What's in the oven" data-es="Qué hay en el horno">What's in the oven</h2>
+      <p data-en="A taste of what we bake and cook every day. See the full menu with current prices when you order online." data-es="Una muestra de lo que horneamos y cocinamos cada día. Ve el menú completo con precios actuales al ordenar en línea.">A taste of what we bake and cook every day. See the full menu with current prices when you order online.</p>
+    </div>
+
+    <div class="menu-tabs" role="tablist">
+      <button class="menu-tab active" data-panel="bakery" data-en="Bakery &amp; Pastelitos" data-es="Panadería y Pastelitos">Bakery &amp; Pastelitos</button>
+      <button class="menu-tab" data-panel="breakfast" data-en="Breakfast" data-es="Desayuno">Breakfast</button>
+      <button class="menu-tab" data-panel="lunch" data-en="Lunch &amp; Sandwiches" data-es="Almuerzo y Sándwiches">Lunch &amp; Sandwiches</button>
+      <button class="menu-tab" data-panel="drinks" data-en="Coffee &amp; Drinks" data-es="Café y Bebidas">Coffee &amp; Drinks</button>
+      <button class="menu-tab" data-panel="party" data-en="Party Trays" data-es="Bandejas para Fiestas">Party Trays</button>
+    </div>
+
+    <div class="menu-panel active" id="panel-bakery">
+      <div class="menu-item"><img class="thumb" src="images/guava-pastelitos.jpg" alt="Guava and cheese pastelito"><div><h3 data-en="Guava &amp; Cheese Pastelitos" data-es="Pastelitos de Guayaba y Queso">Guava &amp; Cheese Pastelitos</h3><p data-en="Flaky puff pastry with sweet guava and cream cheese — the house classic." data-es="Hojaldre crujiente con guayaba dulce y queso crema — el clásico de la casa.">Flaky puff pastry with sweet guava and cream cheese — the house classic.</p><span class="tag" data-en="Fan favorite" data-es="Favorito del público">Fan favorite</span></div></div>
+      <div class="menu-item"><img class="thumb" src="images/pizza-pastelitos.jpg" alt="Savory baked pastelitos"><div><h3 data-en="Pizza Pastelitos" data-es="Pastelitos de Pizza">Pizza Pastelitos</h3><p data-en="Savory pastry pockets filled with melty cheese and zesty pizza sauce." data-es="Pastelitos salados rellenos de queso derretido y salsa de pizza.">Savory pastry pockets filled with melty cheese and zesty pizza sauce.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/croquetas.jpg" alt="Golden croquetas with dipping sauce"><div><h3>Croquetas de Jamón y Pollo</h3><p data-en="Golden, crispy ham and chicken croquettes — perfect with a colada." data-es="Croquetas de jamón y pollo, doradas y crujientes — perfectas con una colada.">Golden, crispy ham and chicken croquettes — perfect with a colada.</p><span class="tag" data-en="Fan favorite" data-es="Favorito del público">Fan favorite</span></div></div>
+      <div class="menu-item"><img class="thumb" src="images/bread-pastries.jpg" alt="Fresh baked bread loaves"><div><h3>Pan Cubano</h3><p data-en="Traditional Cuban bread with a crisp crust and soft, airy center." data-es="Pan cubano tradicional con corteza crujiente y centro suave y esponjoso.">Traditional Cuban bread with a crisp crust and soft, airy center.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/croissant.jpg" alt="Plate of fresh baked croissants"><div><h3 data-en="Ham &amp; Cheese Croissants" data-es="Croissants de Jamón y Queso">Ham &amp; Cheese Croissants</h3><p data-en="Buttery croissants stuffed with ham and cheese, baked until golden." data-es="Croissants de mantequilla rellenos de jamón y queso, horneados hasta dorar.">Buttery croissants stuffed with ham and cheese, baked until golden.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/custom-cakes.jpg" alt="Decorated chocolate celebration cake"><div><h3 data-en="Petit Fours &amp; Cakes" data-es="Petit Fours y Cakes">Petit Fours &amp; Cakes</h3><p data-en="Sweet bites, layer cakes and desserts for every occasion." data-es="Bocaditos dulces, cakes y postres para toda ocasión.">Sweet bites, layer cakes and desserts for every occasion.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/lentil-pastries.jpg" alt="Golden baked savory pastry"><div><h3 data-en="Lentil Pastries" data-es="Pastelitos de Lentejas">Lentil Pastries</h3><p data-en="A savory weekly special our regulars line up for." data-es="Un especial semanal salado por el que nuestros clientes hacen fila.">A savory weekly special our regulars line up for.</p><span class="tag" data-en="Thursdays only" data-es="Solo los jueves">Thursdays only</span></div></div>
+      <div class="menu-item"><img class="thumb" src="images/pan-de-bono.jpg" alt="Pan de bono in the bakery display case"><div><h3>Pan de Bono</h3><p data-en="Warm, cheesy bread rolls — soft, chewy and irresistible." data-es="Pancitos de queso calienticos — suaves, esponjosos e irresistibles.">Warm, cheesy bread rolls — soft, chewy and irresistible.</p></div></div>
+    </div>
+
+    <div class="menu-panel" id="panel-breakfast">
+      <div class="menu-item"><img class="thumb" src="images/eggs-ham.jpg" alt="Eggs, ham and buttered toast plate"><div><h3>Huevos Revueltos con Jamón</h3><p data-en="Fluffy scrambled eggs with ham, served with Cuban toast." data-es="Huevos revueltos esponjosos con jamón, servidos con tostada cubana.">Fluffy scrambled eggs with ham, served with Cuban toast.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/tostada.jpg" alt="Basket of buttered Cuban toast"><div><h3>Tostada Cubana</h3><p data-en="Pressed, buttered Cuban bread — made for dipping in café con leche." data-es="Pan cubano planchado con mantequilla — hecho para mojar en café con leche.">Pressed, buttered Cuban bread — made for dipping in café con leche.</p><span class="tag" data-en="Fan favorite" data-es="Favorito del público">Fan favorite</span></div></div>
+      <div class="menu-item"><img class="thumb" src="images/breakfast-sandwich.jpg" alt="Egg and ham breakfast sandwich on toasted bread"><div><h3 data-en="Breakfast Sandwiches" data-es="Sándwiches de Desayuno">Breakfast Sandwiches</h3><p data-en="Egg, cheese and your choice of ham or bacon on fresh Cuban bread." data-es="Huevo, queso y jamón o bacon a tu elección en pan cubano fresco.">Egg, cheese and your choice of ham or bacon on fresh Cuban bread.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/breakfast-special.jpg" alt="Breakfast plate with scrambled eggs, ham and bread"><div><h3 data-en="Breakfast Specials" data-es="Especiales de Desayuno">Breakfast Specials</h3><p data-en="Hearty morning plates to start the day right — served from 6 AM." data-es="Platos mañaneros abundantes para empezar bien el día — desde las 6 AM.">Hearty morning plates to start the day right — served from 6 AM.</p></div></div>
+    </div>
+
+    <div class="menu-panel" id="panel-lunch">
+      <div class="menu-item"><img class="thumb" src="images/steak-sandwich.jpg" alt="Steak sandwich with fries"><div><h3 data-en="Steak Sandwich (Pan con Bistec)" data-es="Pan con Bistec">Steak Sandwich (Pan con Bistec)</h3><p data-en="Thin-sliced steak with grilled onions on pressed Cuban bread." data-es="Bistec finito con cebolla a la plancha en pan cubano planchado.">Thin-sliced steak with grilled onions on pressed Cuban bread.</p><span class="tag" data-en="Fan favorite" data-es="Favorito del público">Fan favorite</span></div></div>
+      <div class="menu-item"><img class="thumb" src="images/chicken-sandwich.jpg" alt="Grilled chicken sandwich with cheese and tomato"><div><h3 data-en="Grilled Chicken Sandwich" data-es="Sándwich de Pollo a la Plancha">Grilled Chicken Sandwich</h3><p data-en="Juicy grilled chicken breast, pressed with all the fixings." data-es="Pechuga de pollo jugosa a la plancha, con todos los ingredientes.">Juicy grilled chicken breast, pressed with all the fixings.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/cuban-sandwich.jpg" alt="Pressed Cuban sandwich with ham and roast pork"><div><h3 data-en="Cuban Sandwich" data-es="Sándwich Cubano">Cuban Sandwich</h3><p data-en="Ham, roast pork, Swiss, pickles and mustard — pressed to perfection." data-es="Jamón, lechón asado, queso suizo, pepinillos y mostaza — planchado a la perfección.">Ham, roast pork, Swiss, pickles and mustard — pressed to perfection.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/ropa-vieja.jpg" alt="Plate of ropa vieja shredded beef"><div><h3 data-en="Ropa Vieja &amp; Daily Lunch Specials" data-es="Ropa Vieja y Especiales del Día">Ropa Vieja &amp; Daily Lunch Specials</h3><p data-en="Home-style Cuban plates that change through the week." data-es="Platos cubanos caseros que cambian durante la semana.">Home-style Cuban plates that change through the week.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/pizza.jpg" alt="Slice of cheese pizza"><div><h3>Pizzas</h3><p data-en="Bakery-style pizzas, fresh from the oven." data-es="Pizzas estilo panadería, recién salidas del horno.">Bakery-style pizzas, fresh from the oven.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/tostones.jpg" alt="Basket of fried plantain chips"><div><h3 data-en="Side Orders" data-es="Órdenes Adicionales">Side Orders</h3><p data-en="Croquetas, tostones and more to round out your plate." data-es="Croquetas, tostones y más para acompañar tu plato.">Croquetas, tostones and more to round out your plate.</p></div></div>
+    </div>
+
+    <div class="menu-panel" id="panel-drinks">
+      <div class="menu-item"><img class="thumb" src="images/cafecito.jpg" alt="Cuban espresso with thick golden crema"><div><h3 data-en="Café Cubano &amp; Colada" data-es="Café Cubano y Colada">Café Cubano &amp; Colada</h3><p data-en="Strong, sweet espresso pulled the Cuban way — share a colada with friends." data-es="Espresso fuerte y dulce al estilo cubano — comparte una colada con amigos.">Strong, sweet espresso pulled the Cuban way — share a colada with friends.</p><span class="tag" data-en="Fan favorite" data-es="Favorito del público">Fan favorite</span></div></div>
+      <div class="menu-item"><img class="thumb" src="images/cafe-con-leche.jpg" alt="Café con leche in a decorated cup"><div><h3>Café con Leche</h3><p data-en="Espresso with steamed milk — Miramar's favorite morning ritual." data-es="Espresso con leche caliente — el ritual mañanero favorito de Miramar.">Espresso with steamed milk — Miramar's favorite morning ritual.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/smoothies.jpg" alt="Fresh tropical juices with fruit"><div><h3 data-en="Tropical Juices &amp; Batidos" data-es="Jugos Tropicales y Batidos">Tropical Juices &amp; Batidos</h3><p data-en="Mamey, mango and more — fresh island flavors in a cup." data-es="Mamey, mango y más — sabores frescos de la isla en un vaso.">Mamey, mango and more — fresh island flavors in a cup.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/sodas.jpg" alt="Ice-cold soda in a glass"><div><h3 data-en="Sodas &amp; Cold Drinks" data-es="Refrescos y Bebidas Frías">Sodas &amp; Cold Drinks</h3><p data-en="Ice-cold refrescos, water and bottled favorites." data-es="Refrescos bien fríos, agua y tus favoritos embotellados.">Ice-cold refrescos, water and bottled favorites.</p></div></div>
+    </div>
+
+    <div class="menu-panel" id="panel-party">
+      <div class="menu-item"><img class="thumb" src="images/guava-pastelitos.jpg" alt="Assorted pastelitos"><div><h3 data-en="Pastelito Party Trays" data-es="Bandejas de Pastelitos">Pastelito Party Trays</h3><p data-en="Assorted sweet and savory pastelitos, sized for your celebration." data-es="Pastelitos dulces y salados surtidos, al tamaño de tu celebración.">Assorted sweet and savory pastelitos, sized for your celebration.</p><span class="tag" data-en="Great for events" data-es="Ideal para eventos">Great for events</span></div></div>
+      <div class="menu-item"><img class="thumb" src="images/croquetas.jpg" alt="Tray of golden croquetas"><div><h3 data-en="Croqueta Trays" data-es="Bandejas de Croquetas">Croqueta Trays</h3><p data-en="Crowd-pleasing ham and chicken croquetas by the dozen." data-es="Croquetas de jamón y pollo por docenas — éxito garantizado.">Crowd-pleasing ham and chicken croquetas by the dozen.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/breakfast.jpg" alt="Platter of fresh sandwiches"><div><h3 data-en="Mini Sandwich Trays" data-es="Bandejas de Mini Sándwiches">Mini Sandwich Trays</h3><p data-en="Bite-size pressed sandwiches perfect for parties and office lunches." data-es="Sándwiches prensados en miniatura, perfectos para fiestas y oficinas.">Bite-size pressed sandwiches perfect for parties and office lunches.</p></div></div>
+      <div class="menu-item"><img class="thumb" src="images/wedding-cakes.jpg" alt="Two-tier decorated celebration cake"><div><h3 data-en="Custom Cakes" data-es="Cakes Personalizados">Custom Cakes</h3><p data-en="Ask in store about cakes for birthdays and special occasions." data-es="Pregunta en la tienda por cakes para cumpleaños y ocasiones especiales.">Ask in store about cakes for birthdays and special occasions.</p></div></div>
+    </div>
+
+    <p class="menu-note"><span data-en="Menu items rotate with the season. For the complete menu and current prices," data-es="El menú rota con la temporada. Para el menú completo y precios actuales,">Menu items rotate with the season. For the complete menu and current prices,</span> <a href="https://order.online/store/chuli's-bakery-(miramar-pkwy)-miramar-779563" target="_blank" rel="noopener"><strong data-en="order online" data-es="ordena en línea">order online</strong></a> <span data-en="or call" data-es="o llama al">or call</span> <a href="tel:+19544386324"><strong>(954) 438-6324</strong></a>.</p>
+  </div>
+</section>
+
+<section class="faves" id="favorites">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--gold)" data-en="Local Favorites" data-es="Favoritos Locales">Local Favorites</span>
+      <h2 data-en="What Miramar keeps coming back for" data-es="Lo que hace volver a Miramar">What Miramar keeps coming back for</h2>
+      <p data-en="The most-loved picks, straight from our regulars' reviews." data-es="Los más queridos, directo de las reseñas de nuestros clientes.">The most-loved picks, straight from our regulars' reviews.</p>
+    </div>
+    <div class="faves-grid">
+      <div class="fave"><img src="images/guava-pastelitos.jpg" alt="Guava and cheese pastelito"><div class="fave-body"><h3 data-en="Guava Pastelitos" data-es="Pastelitos de Guayaba">Guava Pastelitos</h3><p data-en="Flaky, sweet and gone by noon." data-es="Hojaldrados, dulces y se acaban al mediodía.">Flaky, sweet and gone by noon.</p></div></div>
+      <div class="fave"><img src="images/croquetas.jpg" alt="Golden croquetas"><div class="fave-body"><h3>Croquetas</h3><p data-en="Crispy outside, creamy inside." data-es="Crujientes por fuera, cremosas por dentro.">Crispy outside, creamy inside.</p></div></div>
+      <div class="fave"><img src="images/cafecito.jpg" alt="Cuban espresso"><div class="fave-body"><h3 data-en="Cuban Coffee" data-es="Café Cubano">Cuban Coffee</h3><p data-en="Strong enough to start any day." data-es="Fuerte para arrancar cualquier día.">Strong enough to start any day.</p></div></div>
+      <div class="fave"><img src="images/cuban-sandwich.jpg" alt="Pressed Cuban sandwich"><div class="fave-body"><h3 data-en="Pressed Sandwiches" data-es="Sándwiches Planchados">Pressed Sandwiches</h3><p data-en="Piled high and legendary." data-es="Bien servidos y legendarios.">Piled high and legendary.</p></div></div>
+      <div class="fave"><img src="images/tostada.jpg" alt="Buttered Cuban toast"><div class="fave-body"><h3>Tostada Cubana</h3><p data-en="Buttery and made for dipping." data-es="Con mantequilla y hecha para mojar.">Buttery and made for dipping.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-en="Visit Us" data-es="Visítanos">Visit Us</span>
+      <h2 data-en="Come say hola" data-es="Pasa a saludarnos">Come say hola</h2>
+      <p data-en="Free parking, wheelchair accessible, and the smell of fresh bread from the parking lot." data-es="Parqueo gratis, acceso para sillas de ruedas y el olor a pan fresco desde el parqueo.">Free parking, wheelchair accessible, and the smell of fresh bread from the parking lot.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <h3>🕐 <span data-en="Hours" data-es="Horario">Hours</span></h3>
+        <table class="hours-table">
+          <tr><td data-en="Monday – Friday" data-es="Lunes – Viernes">Monday – Friday</td><td>6:00 AM – 4:00 PM</td></tr>
+          <tr><td data-en="Saturday" data-es="Sábado">Saturday</td><td>7:00 AM – 3:00 PM</td></tr>
+          <tr><td data-en="Sunday" data-es="Domingo">Sunday</td><td>7:00 AM – 2:00 PM</td></tr>
+        </table>
+        <p style="margin-top:18px;font-size:.9rem" data-en="Early birds welcome — the first pastelitos come out of the oven when we open." data-es="Madrugadores bienvenidos — los primeros pastelitos salen del horno cuando abrimos.">Early birds welcome — the first pastelitos come out of the oven when we open.</p>
+      </div>
+      <div class="visit-card">
+        <h3>📍 <span data-en="Find Us" data-es="Encuéntranos">Find Us</span></h3>
+        <p class="addr">16367 Miramar Pkwy<br>Miramar, FL 33027</p>
+        <div class="visit-links">
+          <a href="tel:+19544386324">📞 (954) 438-6324</a>
+          <a href="https://maps.google.com/?q=Chuli's+Bakery,+16367+Miramar+Pkwy,+Miramar,+FL+33027" target="_blank" rel="noopener">🗺️ <span data-en="Get directions on Google Maps" data-es="Cómo llegar en Google Maps">Get directions on Google Maps</span></a>
+          <a href="https://www.instagram.com/chulisbakery" target="_blank" rel="noopener">📷 <span data-en="@chulisbakery on Instagram" data-es="@chulisbakery en Instagram">@chulisbakery on Instagram</span></a>
+        </div>
+        <div class="map-embed">
+          <iframe title="Map to Chuli's Bakery" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Chuli%27s%20Bakery%2C%2016367%20Miramar%20Pkwy%2C%20Miramar%2C%20FL%2033027&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="cta-wrap">
+    <h2 data-en="Craving something fresh?" data-es="¿Antojo de algo fresquito?">Craving something fresh?</h2>
+    <p data-en="Skip the line — order your pastelitos, croquetas and café for pickup or delivery in just a few taps." data-es="Evita la fila — ordena tus pastelitos, croquetas y café para recoger o entrega en solo unos toques.">Skip the line — order your pastelitos, croquetas and café for pickup or delivery in just a few taps.</p>
+    <a class="btn" href="https://order.online/store/chuli's-bakery-(miramar-pkwy)-miramar-779563" target="_blank" rel="noopener" data-en="Order Online Now" data-es="Ordena en Línea Ahora">Order Online Now</a>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <a class="brand" href="#top">Chuli's <span>Bakery</span></a>
+    <p>16367 Miramar Pkwy, Miramar, FL 33027 · (954) 438-6324</p>
+    <div class="foot-links">
+      <a href="#about" data-en="About" data-es="Nosotros">About</a>
+      <a href="#menu" data-en="Menu" data-es="Menú">Menu</a>
+      <a href="#visit" data-en="Hours &amp; Location" data-es="Horario y Ubicación">Hours &amp; Location</a>
+      <a href="https://order.online/store/chuli's-bakery-(miramar-pkwy)-miramar-779563" target="_blank" rel="noopener" data-en="Order Online" data-es="Ordena en Línea">Order Online</a>
+    </div>
+    <small><span data-en="© 2026 Chuli's Bakery. Baked with ❤️ in Miramar, Florida." data-es="© 2026 Chuli's Bakery. Horneado con ❤️ en Miramar, Florida.">© 2026 Chuli's Bakery. Baked with ❤️ in Miramar, Florida.</span><br>
+    <span data-en="Some food photography via" data-es="Algunas fotos de comida por colaboradores de">Some food photography via</span> <a href="https://openverse.org" style="color:inherit">Openverse</a> <span data-en="contributors under Creative Commons licenses." data-es="bajo licencias Creative Commons.">contributors under Creative Commons licenses.</span></small>
+  </div>
+</footer>
+
+<script>
+  // Menu category tabs
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  // Language tabs (EN / ES)
+  function setLang(lang) {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    document.querySelectorAll('.lang-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('chulis-lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('.lang-tab').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+  let savedLang = 'en';
+  try { savedLang = localStorage.getItem('chulis-lang') || 'en'; } catch (e) {}
+  if (savedLang !== 'en') setLang(savedLang);
+</script>
+
+</body>
+</html>

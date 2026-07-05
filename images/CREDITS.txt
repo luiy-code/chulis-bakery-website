@@ -1,0 +1,25 @@
+Photo sources
+=============
+From Chuli's Bakery's own website (chulisbakery.com):
+  bread-pastries.jpg, custom-cakes.jpg, wedding-cakes.jpg, coffee.jpg, smoothies.jpg, breakfast.jpg
+
+Creative Commons (found via Openverse, commercial-use licenses; verify/attribute before publishing):
+  guava-pastelitos.jpg   https://live.staticflickr.com/3639/3348065137_cab846e033_b.jpg
+  pizza-pastelitos.jpg   https://live.staticflickr.com/2520/3982811293_edb62ebdc4_b.jpg
+  croquetas.jpg          https://live.staticflickr.com/3598/3470222160_487f441512_b.jpg
+  tostada.jpg            https://live.staticflickr.com/7017/6427811929_4fb47d3f98_b.jpg
+  croissant.jpg          https://live.staticflickr.com/2072/2273765907_2c9d1667cb_b.jpg
+  lentil-pastries.jpg    https://live.staticflickr.com/3296/3062722693_53e3180365_b.jpg
+  pan-de-bono.jpg        https://live.staticflickr.com/4755/25602184407_ec970fcf7e_b.jpg
+  eggs-ham.jpg           https://live.staticflickr.com/5100/5533239258_0fb696da25_b.jpg
+  breakfast-sandwich.jpg https://live.staticflickr.com/6064/6069772364_87642435f8_b.jpg
+  breakfast-special.jpg  https://live.staticflickr.com/2366/2236452140_75ecf80752_b.jpg
+  steak-sandwich.jpg     https://live.staticflickr.com/4153/5063571743_1b3d2c34e3_b.jpg
+  chicken-sandwich.jpg   https://live.staticflickr.com/2517/3850140609_ec819e7fab_b.jpg
+  cuban-sandwich.jpg     https://live.staticflickr.com/7172/6837255669_46c8bbc71d_b.jpg
+  ropa-vieja.jpg         https://live.staticflickr.com/7338/9419809373_b929016e21_b.jpg
+  pizza.jpg              https://live.staticflickr.com/2328/2255186459_45f7bc4174.jpg
+  tostones.jpg           https://live.staticflickr.com/2495/4043677303_0fe67e7b24_b.jpg
+  cafecito.jpg           https://live.staticflickr.com/756/23351825076_d2a838ceb9.jpg
+  cafe-con-leche.jpg     https://live.staticflickr.com/6208/6076250795_a020d06ba8_b.jpg
+  sodas.jpg              https://live.staticflickr.com/7082/7175740569_4447f6068a_b.jpg
